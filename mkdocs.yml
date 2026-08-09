@@ -1,0 +1,154 @@
+site_name: Hello LLM
+site_description: 像解释算法一样解释大语言模型——用图解、实验和直觉,让初学者脑中形成一台"可以运行的 LLM"。
+site_author: Hello LLM
+# 仓库地址
+repo_url: https://github.com/lizuyi-6/helloLLM
+repo_name: lizuyi-6/helloLLM
+edit_uri: edit/main/docs/
+docs_dir: docs
+
+theme:
+  name: material
+  language: zh
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - navigation.indexes
+    - navigation.path
+    - search.suggest
+    - search.highlight
+    - search.share
+    - content.code.copy
+    - content.code.annotate
+    - content.action.edit
+    - content.action.view
+    - toc.follow
+    - header.autohide
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: 切换到深色模式
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: 切换到浅色模式
+  font:
+    text: Noto Sans SC
+    code: JetBrains Mono
+  icon:
+    repo: fontawesome/brands/github
+  logo: assets/logo.svg
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/lizuyi-6/helloLLM
+
+extra_css:
+  - assets/stylesheets/extra.css
+
+extra_javascript:
+  - assets/javascripts/mathjax.js
+  - https://polyfill.io/v3/polyfill.min.js?features=es6
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji
+  - attr_list
+  - md_in_html
+  - def_list
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+
+plugins:
+  - search:
+      lang:
+        - ja
+        - en
+
+nav:
+  - 首页: index.md
+  - 序言: preface.md
+  - 第一部分 · 一句话进入模型之后:
+      - 01 为什么不能直接把文字喂给模型: chapters/01-why-token.md
+      - 02 分词器:把文字切成词元: chapters/02-tokenizer.md
+      - 03 嵌入:给词元一个坐标: chapters/03-embedding.md
+      - 04 顺序:为什么位置不能丢: chapters/04-position.md
+  - 第二部分 · 注意力:让信息流动:
+      - 05 注意力的诞生:Q/K/V 与点积: chapters/05-attention.md
+      - 06 因果掩码:只能看左边: chapters/06-causal-mask.md
+      - 07 多头:同时保持多种关系: chapters/07-multihead.md
+      - 08 前馈网络:每个位置独立加工: chapters/08-ffn.md
+      - 09 残差与归一化:让深层网络可训练: chapters/09-residual-norm.md
+      - 10 Transformer 块:搭积木: chapters/10-block.md
+  - 第三部分 · 从表示到生成:
+      - 11 Logits:模型最后的打分: chapters/11-logits.md
+      - 12 概率分布:Softmax 把分数变成概率: chapters/12-softmax.md
+      - 13 预测下一个词元: chapters/13-next-token.md
+      - 14 自回归:一个词接一个词: chapters/14-autoregressive.md
+      - 15 采样:温度、Top-k、Top-p: chapters/15-sampling.md
+  - 第四部分 · 模型是怎么学会的:
+      - 16 训练的目标:预测与误差: chapters/16-loss.md
+      - 17 梯度:误差如何回传: chapters/17-gradient.md
+      - 18 优化器与学习率:一步步改参数: chapters/18-optimizer.md
+      - 19 训练循环:从数据到模型: chapters/19-training-loop.md
+  - 第五部分 · 能力从何而来:
+      - 20 为什么"预测下一个词"能学到一切: chapters/20-why-next-token-works.md
+      - 21 知识存在哪里: chapters/21-where-knowledge-lives.md
+      - 22 泛化、记忆与幻觉: chapters/22-generalization-hallucination.md
+      - 23 规模变大,能力如何变化: chapters/23-scaling.md
+  - 第六部分 · 多模态:
+      - 24 图片如何进入模型: chapters/24-image-into-model.md
+      - 25 视觉词元不是图片描述: chapters/25-visual-token.md
+      - 26 让两种模态对齐: chapters/26-alignment.md
+      - 27 注意力如何"找到"裂纹: chapters/27-attention-finds-region.md
+      - 28 不止图像:音频与视频词元: chapters/28-audio-video.md
+  - 第七部分 · 模型到底有没有"记忆":
+      - 29 五种"记忆"的本质区别: chapters/29-five-memories.md
+  - 第八部分 · Agent 与工具:
+      - 30 Agent 的本质: chapters/30-agent-essence.md
+      - 31 工具调用是怎么运行的: chapters/31-tool-calling.md
+      - 32 Workflow、工具调用、Agent 的区别: chapters/32-workflow-vs-agent.md
+  - 第九部分 · 真实 AI 产品的工程:
+      - 33 一个 AI 产品的骨架: chapters/33-product-skeleton.md
+      - 34 RAG 工程化: chapters/34-rag-engineering.md
+      - 35 安全、评估与可观测性: chapters/35-safety-eval-observability.md
+  - 第十部分 · 本地与云:
+      - 36 本地小模型 + 云大模型: chapters/36-local-cloud.md
+  - 第十一部分 · 训练、微调、RAG 的边界:
+      - 37 改参数还是改上下文: chapters/37-tuning-vs-rag.md
+      - 38 量化:用更少的位数装下模型: chapters/38-quantization.md
+  - 第十二部分 · 推理系统:
+      - 39 运行模型 ≠ 训练模型: chapters/39-inference-system.md
+  - 第十三部分 · 动手实现:
+      - 40 Level 1:八个纯 Python 实验: chapters/40-level1-experiments.md
+      - 41 Mini LLM:用 PyTorch 从零搭建: chapters/41-mini-llm.md
+      - 42 三张地图:把全书串起来: chapters/42-three-maps.md

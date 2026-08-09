@@ -1,0 +1,15 @@
+/* Hello LLM 自定义样式 */
+.md-typeset :is(h1, h2, h3) {
+  font-weight: 700;
+}
+
+/* 让 Mermaid 图在深色模式下也清晰 */
+.md-typeset .mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* 首页地图区域留白 */
+.md-typeset .maps {
+  margin-top: 1.5rem;
+}

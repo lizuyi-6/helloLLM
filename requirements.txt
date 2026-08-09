@@ -1,0 +1,14 @@
+# Hello LLM 依赖
+# 分两层:运行实验 + 构建文档网站
+
+# ---- Level 1 纯 Python 实验(experiments/python/)----
+numpy>=1.24
+
+# ---- Level 2 Mini LLM(mini_llm/)----
+# CPU 即可训练本项目自带的字符级小模型,无需 GPU
+torch>=2.1
+
+# ---- 文档网站(mkdocs)----
+mkdocs>=1.6
+mkdocs-material>=9.5
+pymdown-extensions>=10.7
